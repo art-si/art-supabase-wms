@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./workspace-BJiZ3uyC.js";var i=t({name:`WmsCountLoss`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`loss`}))}});export{i as default};

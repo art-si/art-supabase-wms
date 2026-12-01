@@ -1,1 +1,0 @@
-import{Sr as e,Yn as t,rr as n}from"./supabase-DwWwaA9g.js";import{t as r}from"./production-material-workspace-D4Km_asd.js";var i=n({name:`WmsProductionReturn`,__name:`index`,setup(n){return(n,i)=>(e(),t(r,{kind:`return`}))}});export{i as default};

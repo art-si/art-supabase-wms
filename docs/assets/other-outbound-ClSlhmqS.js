@@ -1,1 +1,0 @@
-import{Sr as e,Yn as t,rr as n}from"./supabase-DwWwaA9g.js";import{t as r}from"./workspace-ouAQ2amI.js";var i=n({name:`WmsOtherOutbound`,__name:`index`,setup(n){return(n,i)=>(e(),t(r,{kind:`other_outbound`}))}});export{i as default};

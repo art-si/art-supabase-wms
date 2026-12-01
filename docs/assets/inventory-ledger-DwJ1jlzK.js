@@ -1,1 +1,0 @@
-import{Sr as e,Yn as t,rr as n}from"./supabase-DwWwaA9g.js";import{t as r}from"./inventory-report-workspace-N-KdO0B_.js";var i=n({name:`WmsInventoryLedger`,__name:`index`,setup(n){return(n,i)=>(e(),t(r,{kind:`movement`}))}});export{i as default};
