@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./workspace-CKljbYqC.js";var i=t({name:`WmsSalesOutbound`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`outbound`}))}});export{i as default};

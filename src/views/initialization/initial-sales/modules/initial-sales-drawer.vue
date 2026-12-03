@@ -795,28 +795,28 @@
       selectedCustomer.value = customers.value.filter((item) => item.id === order.customerId)
     }
   }
-  const sourceActions = computed<ButtonMoreItem[]>(() =>
-    (props.kind === 'other_outbound'
-      ? [{ key: 'issue_request', label: '出库申请单', icon: 'ri:file-list-3-line' }]
-      : props.kind === 'return'
-        ? [
-            { key: 'outbound', label: '销售出库单', icon: 'ri:inbox-unarchive-line' },
-            { key: 'return_request', label: '销售退货单', icon: 'ri:arrow-go-back-line' }
-          ]
-        : [
-            { key: 'sales_order', label: '销售订单', icon: 'ri:shopping-cart-line' },
-            { key: 'shipping_notice', label: '发货通知单', icon: 'ri:truck-line' }
-          ]
-    ).map((item) => ({ ...item, auth: lineEditPermission.value }))
-  )
+  const sourceDocuments = {
+    other_outbound: [{ key: 'issue_request', label: '出库申请单', icon: 'ri:file-list-3-line' }],
+    return: [
+      { key: 'outbound', label: '销售出库单', icon: 'ri:inbox-unarchive-line' },
+      { key: 'return_request', label: '销售退货单', icon: 'ri:arrow-go-back-line' }
+    ],
+    outbound: [
+      { key: 'sales_order', label: '销售订单', icon: 'ri:shopping-cart-line' },
+      { key: 'shipping_notice', label: '发货通知单', icon: 'ri:truck-line' }
+    ]
+  } as const
+  const sourceActions = computed<ButtonMoreItem[]>(() => {
+    const kind =
+      props.kind === 'other_outbound' || props.kind === 'return' ? props.kind : 'outbound'
+    return sourceDocuments[kind].map((item) => ({ ...item, auth: lineEditPermission.value }))
+  })
   async function openSourceChoice(item: ButtonMoreItem): Promise<void> {
-    if (
-      !['sales_order', 'shipping_notice', 'outbound', 'return_request', 'issue_request'].includes(
-        String(item.key)
-      )
-    )
-      return
-    choiceKind.value = item.key as WmsSalesSourceKind
+    const source = Object.values(sourceDocuments)
+      .flat()
+      .find(({ key }) => key === item.key)
+    if (!source) return
+    choiceKind.value = source.key
     await nextTick()
     await choicePickerRef.value?.open()
   }
@@ -910,7 +910,7 @@
       }))
     return decorate(organizationTree.value)
   })
-  const permissionPrefix = computed(() =>
+  const documentTypeMenuName = computed(() =>
     props.issueRequest
       ? 'WmsIssueRequest'
       : {
@@ -924,7 +924,7 @@
   )
   const lineEditPermission = computed(
     () =>
-      `${permissionPrefix.value}:${mode.value === 'create' ? 'Add' : mode.value === 'copy' ? 'Copy' : 'Edit'}`
+      `${documentTypeMenuName.value}:${mode.value === 'create' ? 'Add' : mode.value === 'copy' ? 'Copy' : 'Edit'}`
   )
   const lineMoreActions = computed<ButtonMoreItem[]>(() => [
     {
@@ -1166,18 +1166,6 @@
   )
   const statusLabel = computed(
     () => ({ draft: '暂存', submitted: '已提交', approved: '已审核' })[form.value.status]
-  )
-  const documentTypeMenuName = computed(() =>
-    props.issueRequest
-      ? 'WmsIssueRequest'
-      : {
-          initial_outbound: 'WmsInitialSalesOutbound',
-          initial_return: 'WmsInitialSalesReturn',
-          outbound: 'WmsSalesOutbound',
-          return: 'WmsSalesReturnDocument',
-          other_outbound: 'WmsOtherOutbound',
-          other_return: 'WmsOtherOutbound'
-        }[props.kind]
   )
   const selectedOrganization = computed(() =>
     organizations.value.find((item) => item.id === form.value.organizationId)

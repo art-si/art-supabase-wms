@@ -1,1 +1,0 @@
-import{Bn as e,Jn as t,pr as n}from"./icon-BLGwQcMd.js";import{t as r}from"./workspace-BJiZ3uyC.js";var i=t({name:`WmsCountGain`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`gain`}))}});export{i as default};
