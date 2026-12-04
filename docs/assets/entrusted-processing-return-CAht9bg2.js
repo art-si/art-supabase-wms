@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,Jr as n,pr as r}from"./icon-Bt4Ojq-j.js";import{t as i}from"./wms-purchase-document-workspace-CK9xnSyt.js";import{n as a}from"./permissions-CeQAo5Sp.js";var o=t({name:`WmsEntrustedProcessingReturn`,__name:`index`,setup(t){let o=a;return(t,a)=>(r(),e(i,{kind:`entrusted_processing_return`,permissions:n(o)},null,8,[`permissions`]))}});export{o as default};

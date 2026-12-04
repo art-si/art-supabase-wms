@@ -1,0 +1,1 @@
+import{Bn as e,Jn as t,pr as n}from"./icon-Bt4Ojq-j.js";import{t as r}from"./production-material-workspace-B9_Y550j.js";var i=t({name:`WmsProductionReturn`,__name:`index`,setup(t){return(t,i)=>(n(),e(r,{kind:`return`}))}});export{i as default};
