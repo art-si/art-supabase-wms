@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CAmmzjXc.js";import{t as r}from"./workspace-BtQCSsIY.js";var i=e({name:`WmsCountGain`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`gain`}))}});export{i as default};

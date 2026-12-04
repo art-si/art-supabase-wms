@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CAmmzjXc.js";import{t as r}from"./production-material-workspace-CaCIObdI.js";var i=e({name:`WmsFinishedReturn`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`finished_return`}))}});export{i as default};

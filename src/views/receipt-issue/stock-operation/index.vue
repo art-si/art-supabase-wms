@@ -213,6 +213,7 @@
 </template>
 
 <script setup lang="ts">
+  import { validateArtFormForSubmit } from '@/utils/form/validate-art-form'
   import { RouterLink } from 'vue-router'
   import TreeUtils from '@/utils/tree'
   import { buildOrganizationSelectTree } from '@/utils/organization-options'
@@ -1532,8 +1533,9 @@
       materialControlError.value
     )
       return
+    submitting.value = true
     try {
-      await formRef.value?.validate()
+      if (!(await validateArtFormForSubmit(formRef.value))) return
       if (!selectedWarehouse.value) return
       if (isInbound.value && form.value.projectId && !form.value.constructionNo)
         return void ElMessage.warning('请选择项目施工号')
@@ -1609,7 +1611,6 @@
         (form.value.quantity % 1 !== 0 || form.value.serialIds?.length !== form.value.quantity)
       )
         return void ElMessage.warning('请选择与业务数量相同的 SN')
-      submitting.value = true
       await postWmsInventoryMovement({
         ...omit(form.value, ['sourceProjectId', 'sourceConstructionNo']),
         materialId: isInbound.value ? form.value.materialId : undefined,

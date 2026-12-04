@@ -1,0 +1,1 @@
+import{Kn as e,Rn as t,dr as n}from"./icon-CAmmzjXc.js";import{t as r}from"./workspace-Bew-ZRtg.js";var i=e({name:`WmsInitialSalesReturn`,__name:`index`,setup(e){return(e,i)=>(n(),t(r,{kind:`initial_return`}))}});export{i as default};
